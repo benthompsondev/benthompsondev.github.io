@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell user onboarding from CSV | Ben Thompson</title>
+<meta name="description" content="Trace seven CSV rows through a PowerShell onboarding demo. See how repeated requests become Active Directory account plans, mailbox tasks and access responses.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Ben Thompson">
+<link rel="canonical" href="https://benthompsondev.github.io/powershell-user-onboarding/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ben Thompson">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="PowerShell user onboarding from CSV">
+<meta property="og:description" content="Seven rows, four people and nine responses. Follow a fictional learner through the account and access decisions.">
+<meta property="og:url" content="https://benthompsondev.github.io/powershell-user-onboarding/">
+<meta property="og:image" content="https://benthompsondev.github.io/images/onboarding.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="672">
+<meta property="og:image:alt" content="PowerShell user onboarding from CSV by Ben Thompson. Seven rows become four plans and nine responses.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PowerShell user onboarding from CSV">
+<meta name="twitter:description" content="Trace the decisions behind four account plans and nine access responses.">
+<meta name="twitter:image" content="https://benthompsondev.github.io/images/onboarding.png">
+<meta name="twitter:image:alt" content="PowerShell user onboarding from CSV by Ben Thompson. Seven rows become four plans and nine responses.">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/images/mark.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/flow.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://benthompsondev.github.io/powershell-user-onboarding/#article",
+  "url": "https://benthompsondev.github.io/powershell-user-onboarding/",
+  "headline": "PowerShell user onboarding from CSV",
+  "description": "How I reconciled repeated access requests, matched directory accounts and planned the work for each team.",
+  "author": { "@type": "Person", "@id": "https://benthompsondev.github.io/#person", "name": "Ben Thompson", "url": "https://benthompsondev.github.io/" },
+  "isPartOf": { "@id": "https://benthompsondev.github.io/#profilepage" },
+  "image": "https://benthompsondev.github.io/images/onboarding.png",
+  "inLanguage": "en-CA",
+  "about": ["Active Directory account lifecycle", "PowerShell automation", "Identity reconciliation"],
+  "mentions": {
+    "@type": "SoftwareSourceCode",
+    "name": "Invoke-AccountOnboardingDemo.ps1",
+    "programmingLanguage": "PowerShell",
+    "codeRepository": "https://github.com/benthompsondev/enterprise-powershell-systems",
+    "url": "https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/scripts/Invoke-AccountOnboardingDemo.ps1"
+  }
+}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #faf4e6;
+  --ink: #113738;
+  --body: #304b48;
+  --link: #973c20;
+  --line: #c6c8b8;
+  --soft: #efe9d9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10292c;
+    --ink: #fff5dd;
+    --body: #d4e3dd;
+    --link: #ffac78;
+    --line: #42605e;
+    --soft: #19363a;
+  }
+}
+* { box-sizing: border-box }
+body { margin: auto; width: min(91%, 1160px); font: 1.09rem/1.6 "Segoe UI", system-ui, sans-serif; background: var(--paper); color: var(--body); overflow-wrap: anywhere }
+a { color: var(--link); font-weight: 650; text-underline-offset: .22em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible, input:focus-visible + label { outline: 3px solid var(--link); outline-offset: 4px }
+input, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+nav, footer, .brand { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: 1rem }
+nav, footer { padding-block: 1.15rem; border-bottom: 1px solid var(--line) }
+.brand { color: var(--ink); text-decoration: none; margin-right: auto; gap: .65rem; font-weight: 750; font-size: 1.17rem; letter-spacing: -.04em }
+.brand:hover { text-decoration: underline }
+header { display: grid; grid-template-columns: 1.16fr 1fr; align-items: center; gap: 2rem 5%; margin: clamp(2rem, 4.7vw, 4rem) auto }
+h1, h2, h3 { margin: 0; color: var(--ink); font: 400 clamp(2rem, 3.45vw, 2.8rem)/1.1 Georgia, serif; letter-spacing: -.045em; text-wrap: balance }
+h1 { font-size: clamp(3rem, 5.3vw, 4.5rem); line-height: 1.02; margin: .25em 0; letter-spacing: -.06em }
+h3 { font-size: 1.65rem }
+p { margin: .9rem 0 }
+.kicker { font: bold .87rem/1.5 Consolas, monospace; letter-spacing: .08em; color: var(--link); text-transform: uppercase }
+.byline, .source { font-size: .97rem }
+.intro { font-size: clamp(1.12rem, 1.7vw, 1.3rem); text-wrap: pretty }
+#walkthrough { padding: 1.8rem 0 2rem; border-block: 1px solid var(--line) }
+#walkthrough h2 { font-size: clamp(2rem, 3.3vw, 2.5rem) }
+fieldset { padding: 0; margin: 0; min-width: 0; border: none }
+legend { padding: .55rem 0 1.1rem }
+label { cursor: pointer; display: inline-block; min-width: 7rem; text-align: center; padding: .55rem 1rem; margin: 0 .3rem .7rem 0; border: 1px solid var(--line); border-radius: .5rem; color: var(--ink); font-weight: 650 }
+label:hover { border-color: var(--link) }
+input:checked + label { color: var(--paper); background: var(--ink); border-color: var(--ink) }
+input:checked + label::before { content: "✓ "; font-weight: 700 }
+.panels { border: 1px solid #42605e; border-radius: 14px; background: #0c282c; color: #e0eeea; margin-top: .4rem }
+.learner { display: none }
+#alpha:checked ~ .panels #plan-alpha, #bravo:checked ~ .panels #plan-bravo,
+#charlie:checked ~ .panels #plan-charlie, #delta:checked ~ .panels #plan-delta { display: block }
+.learner > h3 { color: #faf4e6; padding: 1.3rem 2rem; border-bottom: 1px solid #42605e; font-size: clamp(1.55rem, 2.5vw, 2rem); letter-spacing: -.03em }
+.stages { display: grid; grid-template-columns: 1fr 1.35fr 1fr; padding: 1.65rem 0 }
+.stage { padding: 0 2rem; font-size: 1rem }
+.stage + .stage { border-left: 1px solid #42605e }
+.stage h4 { margin: 0 0 .75rem; font: bold .91rem/1.5 Consolas, monospace; color: #ffb37f; letter-spacing: .04em }
+.stage p { margin: .5rem 0 0 }
+.stage ul { list-style: none; padding: 0; margin: 0 }
+.stage li { padding: .4rem 0; border-bottom: 1px solid #36575a }
+.stage strong, .stage code { color: #91efd4 }
+.stage code { background: none; padding: 0 }
+.review { padding: 1rem 2rem; font-size: 1rem; border-top: 1px solid #42605e; margin: 0; color: #e0eeea }
+.review strong { color: #ffb37f }
+.reading { max-width: 755px; margin: auto; font-size: 1.13rem; line-height: 1.7 }
+.reading section { margin-block: clamp(2.5rem, 5vw, 4rem) }
+.reading li { margin-block: .7rem }
+.reading ul, .reading ol { padding-left: 1.35em }
+.reading strong { color: var(--ink) }
+code { background: var(--soft); font: .92em/1.6 Consolas, monospace; padding: .08em .24em; border-radius: 4px }
+pre { padding: 1.2rem 1.4rem; overflow-x: auto; background: #0c282c; border: 1px solid #42605e; color: #a5f5de; border-radius: .7rem; font-size: 1rem }
+pre code { padding: 0; background: none }
+aside { border-left: 4px solid var(--link); padding: 1.2rem 1.4rem; background: var(--soft); margin: 1.5rem 0 }
+footer { justify-content: space-between; border-top: 1px solid var(--line); border-bottom: 0; padding-block: 2rem }
+@media (max-width: 56rem) {
+  header { grid-template-columns: 1fr }
+  .flow { width: min(100%, 34rem); justify-self: center }
+  .stages { grid-template-columns: 1fr; padding: 0 1.2rem }
+  .stage { padding: 1rem 0 }
+  .stage + .stage { border-left: 0; border-top: 1px solid #42605e }
+  .learner > h3, .review { padding: 1.2rem }
+  .stage li { display: inline; border-bottom: 0 }
+  .stage li + li::before { content: " / "; color: #91efd4 }
+}
+@media (max-width: 38rem) {
+  .brand { width: 100% }
+  nav { gap: .7rem 1rem }
+  h1 { font-size: clamp(2.5rem, 11vw, 3.3rem) }
+  label { margin-right: 0; width: 47%; min-width: 0; padding-inline: .3rem }
+  body, .reading { font-size: 1.03rem }
+}
+@media print {
+  .learner { display: block; break-inside: avoid }
+  fieldset label, fieldset input { display: none }
+  .panels { print-color-adjust: exact }
+}
+</style>
+</head>
+<body>
+<a href="#walkthrough" class="skip">Skip to the learner demo</a>
+<nav aria-label="Main">
+  <a class="brand" href="/"><img src="/images/mark.svg?v=2" alt="" width="38" height="38">benthompsondev</a>
+  <a href="/#skills">PowerShell projects</a>
+  <a href="https://github.com/benthompsondev/enterprise-powershell-systems/tree/main/enterprise-healthcare-systems/learner-onboarding-automation">GitHub source</a>
+</nav>
+<main>
+<article>
+  <header>
+    <div>
+      <p class="kicker">Identity and access</p>
+      <h1>PowerShell user onboarding from CSV</h1>
+      <p class="intro">I had to answer two different questions from one export. Who needs an account? And what do I send back for every permission they asked for?</p>
+      <p class="byline">By <a href="/">Ben Thompson</a> · Healthcare IT systems specialist</p>
+    </div>
+    <figure class="flow">
+        <figcaption><span><b>7</b> CSV rows</span><span><b>4</b> identity plans</span><span><b>9</b> responses</span></figcaption>
+        <img src="/images/access-flow.svg" width="480" height="208" alt="Alpha has 3 rows and 3 responses, Bravo 2 and 2, Charlie 1 and 3, Delta 1 and 1. Each has one identity plan.">
+      </figure>
+  </header>
+  <section id="walkthrough" aria-labelledby="follow">
+    <h2 id="follow">Follow one learner</h2>
+    <fieldset>
+      <legend>Pick a name to compare the original rows, the account decision and the response file.</legend>
+      <input id="alpha" name="learner" type="radio" aria-controls="plan-alpha" checked><label for="alpha">Alpha</label>
+      <input id="bravo" name="learner" type="radio" aria-controls="plan-bravo"><label for="bravo">Bravo</label>
+      <input id="charlie" name="learner" type="radio" aria-controls="plan-charlie"><label for="charlie">Charlie</label>
+      <input id="delta" name="learner" type="radio" aria-controls="plan-delta"><label for="delta">Delta</label>
+      <div class="panels">
+        <section class="learner" id="plan-alpha" aria-labelledby="title-alpha">
+          <h3 id="title-alpha">Demo Alpha · A name collision</h3>
+          <div class="stages">
+            <div class="stage">
+              <h4>3 source rows</h4>
+              <ul><li>Network Login</li><li>Email</li><li>Clinical App</li></ul>
+              <p>Rotation<br><time>2026-06-03</time> to <time>2026-08-28</time></p>
+            </div>
+            <div class="stage">
+              <h4>Account plan</h4>
+              <strong>New</strong> · <code>dalpha1</code>
+              <p>The name matches someone else. The external ID and email differ. Reserve a new account name, then plan the mailbox, licence group and clinical app.</p>
+            </div>
+            <div class="stage">
+              <h4>3 responses</h4>
+              <ul><li>Clinical App</li><li>Email</li><li>Network Login</li></ul>
+              <p><strong>Work in Progress</strong></p>
+            </div>
+          </div>
+          <p class="review"><strong>Review notes</strong> · Network login requested without an access ID from the source export. Multiple source rows were merged for this person.</p>
+        </section>
+        <section class="learner" id="plan-bravo" aria-labelledby="title-bravo">
+          <h3 id="title-bravo">Demo Bravo · An account to re-enable</h3>
+          <div class="stages">
+            <div class="stage">
+              <h4>2 source rows</h4>
+              <ul><li>Network Login</li><li>Shared Drive</li></ul>
+              <p>Rotation<br><time>2026-06-03</time> to <time>2026-07-30</time></p>
+            </div>
+            <div class="stage">
+              <h4>Account plan</h4>
+              <strong>Existing disabled</strong> · <code>dbravo-training</code>
+              <p>The external ID matches a disabled account. Keep its name, plan reactivation, update expiry and add shared drive access. No mailbox is requested.</p>
+            </div>
+            <div class="stage">
+              <h4>2 responses</h4>
+              <ul><li>Network Login</li><li>Shared Drive</li></ul>
+              <p><strong>Work in Progress</strong></p>
+            </div>
+          </div>
+          <p class="review"><strong>Review notes</strong> · Multiple source rows were merged for this person.</p>
+        </section>
+        <section class="learner" id="plan-charlie" aria-labelledby="title-charlie">
+          <h3 id="title-charlie">Demo Charlie · Three requests in one cell</h3>
+          <div class="stages">
+            <div class="stage">
+              <h4>1 source row</h4>
+              <ul><li>Network Login;Email;VPN</li></ul>
+              <p>Rotation<br><time>2026-07-01</time> to <time>2026-12-15</time></p>
+            </div>
+            <div class="stage">
+              <h4>Account plan</h4>
+              <strong>New</strong> · <code>dcharlie</code>
+              <p>Split the cell into three permissions. Plan a new account, licence group and mailbox. Send VPN access for review.</p>
+            </div>
+            <div class="stage">
+              <h4>3 responses</h4>
+              <ul><li>Email</li><li>Network Login</li><li>VPN</li></ul>
+              <p><strong>Work in Progress</strong></p>
+            </div>
+          </div>
+          <p class="review"><strong>Review notes</strong> · Network login requested without an access ID from the source export.</p>
+        </section>
+        <section class="learner" id="plan-delta" aria-labelledby="title-delta">
+          <h3 id="title-delta">Demo Delta · An existing account to update</h3>
+          <div class="stages">
+            <div class="stage">
+              <h4>1 source row</h4>
+              <ul><li>Clinical App</li></ul>
+              <p>Rotation<br><time>2026-06-10</time> to <time>2026-09-10</time></p>
+            </div>
+            <div class="stage">
+              <h4>Account plan</h4>
+              <strong>Existing enabled</strong> · <code>ddelta</code>
+              <p>The external ID matches an enabled account. Confirm its expiry, update training attributes and plan clinical app access. No mailbox is requested.</p>
+            </div>
+            <div class="stage">
+              <h4>1 response</h4>
+              <ul><li>Clinical App</li></ul>
+              <p><strong>Closed Complete</strong></p>
+            </div>
+          </div>
+          <p class="review"><strong>Review notes</strong> · No warnings in the sample plan.</p>
+        </section>
+      </div>
+    </fieldset>
+    <p class="source">These are fictional learners from my <a href="https://github.com/benthompsondev/enterprise-powershell-systems/tree/main/enterprise-healthcare-systems/learner-onboarding-automation">public demo</a>. Every action is simulated. Response status reflects review warnings, not proof that access was granted.</p>
+  </section>
+  <div class="reading">
+    <section>
+      <h2>What counts as one request?</h2>
+      <p>The outside system sent us access requests. The directory needed a decision about a person. The service desk needed enough information to follow up. I built the onboarding workflow to keep those three views of the work connected.</p>
+      <p>Look at Alpha and Charlie in the <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/examples/external-access-export.csv">sample CSV</a>. Alpha appears three times, once for each permission. Charlie appears once with three permissions in the same cell. Keeping just the first row for each person would lose two of Alpha’s requests. Counting rows would miss two of Charlie’s.</p>
+      <p>That’s why I kept the external person ID all the way through. It lets me take a response back to the plan and then look up every source row that went into it.</p>
+    </section>
+    <section>
+      <h2>Keep the rejected rows in sight</h2>
+      <p>Before planning anything, the demo copies the input to a dated backup folder and records the run profile. It checks the required columns, person ID, names, email format when supplied, access types, rotation dates, status and licence flag. Bravo’s <code>03-Jun-26</code> and Alpha’s <code>2026-06-03</code> resolve to the same rotation start.</p>
+      <p>A missing person ID, an unknown access type or an end date before the rotation starts puts the row in <code>validation-errors.csv</code>. The script records the row number and reason, then continues with valid rows.</p>
+      <aside><strong>Try breaking one row.</strong> In a copy of the synthetic CSV, replace Alpha’s Clinical App value on line 4 with <code>Unknown</code>. The plan still has four people, but the response file drops to eight rows. Alpha keeps Email and Network Login. A headcount alone would miss the rejected request.</aside>
+      <p>Before handing off a run, I’d compare the rejected IDs with the planned IDs. If the business requires all permissions to move together, hold the whole person for review. The demo accepts the remaining rows.</p>
+      <p class="source"><a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/scripts/Invoke-AccountOnboardingDemo.ps1#L271-L349">Row validation</a> · <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/scripts/Invoke-AccountOnboardingDemo.ps1#L1046-L1087">Error reporting and continuation</a></p>
+    </section>
+    <section>
+      <h2>Group people first, then permissions</h2>
+      <p>After validation, I group by <code>ExternalPersonId</code> and split each access cell on commas or semicolons. The list below is built inside the loop for one person. A repeated permission only needs one response for that person.</p>
+      <pre tabindex="0" aria-label="PowerShell excerpt that combines access types"><code>$accessTypes = $group.Group |
+    ForEach-Object { Split-AccessTypeList -Value $_.AccessType } |
+    Sort-Object -Unique</code></pre>
+      <p class="source"><a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/scripts/Invoke-AccountOnboardingDemo.ps1#L547-L608">Read Merge-ExternalAccessRows</a> · <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/scripts/Invoke-AccountOnboardingDemo.ps1#L243-L257">See the list parser</a></p>
+      <p>The plan uses the earliest rotation start and latest end. Activation and deactivation come from the first row, as do the ticket and licence flag. The script takes the first nonblank access ID. Those choices matter if the export changes.</p>
+      <p>For example, two rotations a month apart could look like one continuous period. I’d split those by placement and validate the gap before using dates to drive access. I’d also flag conflicting ticket IDs or licence decisions before trusting the first row.</p>
+    </section>
+    <section>
+      <h2>Does this account belong to this person?</h2>
+      <p>The lookup checks the <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/examples/mock-directory-users.csv">mock directory</a> by external person ID first. If that fails, it tries the supplied access ID against the account name, then the email address. A matching display name alone doesn’t establish identity.</p>
+      <p>That distinction matters for Alpha. The directory already has a Demo Alpha with a different external ID and email. The name <code>dalpha</code> is taken, so the generated account name becomes <code>dalpha1</code>. The script checks generated names against the directory and names already reserved in this run.</p>
+      <ul>
+        <li><strong>New.</strong> Alpha and Charlie need creation plans. Both need mailbox work, which waits for the directory account.</li>
+        <li><strong>Existing and disabled.</strong> Bravo keeps the existing account. The plan calls for re-enabling it and updating its expiry. In a live process I’d verify why it was disabled before approving that step.</li>
+        <li><strong>Existing and enabled.</strong> Delta needs the app. The plan confirms the account, updates training attributes and checks expiry.</li>
+      </ul>
+      <p>The <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/scripts/Invoke-AccountOnboardingDemo.ps1#L363-L400">lookup</a> takes the first match at each step. It doesn’t settle conflicts between two plausible matches. For a more conservative example, my <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-identity-systems/workforce-platform-identity-migration/scripts/Test-WorkforceSourceDataDemo.ps1">workforce migration validator</a> sends ambiguous matches to manual review.</p>
+    </section>
+    <section>
+      <h2>Give each team the work it needs</h2>
+      <p>The <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/examples/sample-output/external-access-plan.csv">consolidated plan</a> ties each person to the requested groups, dates, warnings and actions. From there I separate the handoffs.</p>
+      <ul>
+        <li><a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/examples/sample-output/directory-action-plan.csv">Directory</a> gets account actions, placement and group membership. Charlie’s VPN request still needs review.</li>
+        <li><a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/examples/sample-output/exchange-mailbox-plan.csv">Messaging</a> gets the mailbox requirement, dependencies and routing checks. All four learners appear. Only two need a mailbox.</li>
+        <li><a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/examples/sample-output/service-desk-handoff-plan.csv">Service desk</a> gets the task summary and warnings. The <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/examples/sample-output/notification-drafts.md">notification drafts</a> give support teams the dates and access details. The demo sends no email.</li>
+      </ul>
+      <p>The outside system needs a row per distinct access type for each person. That gives <strong>3 + 2 + 3 + 1 = 9</strong> rows in the <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/examples/sample-output/upstream-response-export.csv">response export</a>. Email uses the user principal name. Other entries use the account name. The report includes password status, never a password value.</p>
+      <pre tabindex="0" aria-label="PowerShell excerpt assigning the sample response status"><code>$status = if ([string]::IsNullOrWhiteSpace($item.ReviewWarnings)) {
+    "Closed Complete"
+} else {
+    "Work in Progress"
+}</code></pre>
+      <p>Only Delta has no review warnings. That explains the one <strong>Closed Complete</strong> row. The other eight say <strong>Work in Progress</strong>. A live fulfilment check would need confirmation from the target systems before closing a request.</p>
+      <p class="source"><a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/scripts/Invoke-AccountOnboardingDemo.ps1#L898-L944">Read the response logic</a></p>
+    </section>
+    <section>
+      <h2>Run the sample yourself</h2>
+      <p>From a local copy of <a href="https://github.com/benthompsondev/enterprise-powershell-systems">Enterprise PowerShell Systems</a>, open Windows PowerShell at the repository root. Use the included fictional CSVs. The demo writes local reports and a backup.</p>
+      <pre tabindex="0" aria-label="Run the onboarding demo in plan mode"><code>Set-Location .\enterprise-healthcare-systems\learner-onboarding-automation
+$demo = @{
+    CsvPath = '.\examples\external-access-export.csv'
+    MockDirectoryPath = '.\examples\mock-directory-users.csv'
+    OutputDirectory = '.\output'
+    Mode = 'PlanOnly'
+}
+.\scripts\Invoke-AccountOnboardingDemo.ps1 @demo</code></pre>
+      <p>Compare the person IDs, access types and warnings in your output with the <a href="https://github.com/benthompsondev/enterprise-powershell-systems/tree/main/enterprise-healthcare-systems/learner-onboarding-automation/examples/sample-output">published examples</a>. Use a fresh output folder for a second run. <code>ValidateOnly</code> stops after intake checks. <code>SimulateApply</code> adds a log of proposed actions.</p>
+      <p>The <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/learner-onboarding-automation/tests/Run-DemoCheck.ps1">demo check</a> verifies the merged plans, re-enable path, remote access review, handoff files and response count. It runs against fake records without connecting to Active Directory, Exchange or a service desk.</p>
+    </section>
+  </div>
+</article>
+</main>
+<footer>
+  <a href="/#skills">More PowerShell projects</a>
+  <a href="/shared-mailbox-migration-readiness/">Next case study · Shared mailbox migration</a>
+</footer>
+</body>
+</html>

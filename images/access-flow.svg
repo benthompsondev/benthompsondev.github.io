@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 208">
+  <title>Source rows, learners and response records</title>
+  <g fill="none" stroke-width="2.5">
+    <path stroke="#ff995d" d="M25 14 C100 14 96 25 179 25 M25 44 C100 44 96 25 179 25 M25 74 C100 74 96 25 179 25 M301 25 C378 25 375 8 455 8 M301 25 C378 25 375 32 455 32 M301 25 C378 25 375 56 455 56"/>
+    <path stroke="#84dfca" d="M25 104 C100 104 96 78 179 78 M25 134 C100 134 96 78 179 78 M301 78 C378 78 375 80 455 80 M301 78 C378 78 375 104 455 104"/>
+    <path stroke="#ffdf9f" d="M25 164 C100 164 96 131 179 131 M301 131 C378 131 375 128 455 128 M301 131 C378 131 375 152 455 152 M301 131 C378 131 375 176 455 176"/>
+    <path stroke="#a2c9f0" d="M25 194 C100 194 96 184 179 184 M301 184 C378 184 375 200 455 200"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#0c282c">
+    <circle fill="#ff995d" cx="18" cy="14" r="6"/>
+    <circle fill="#ff995d" cx="18" cy="44" r="6"/>
+    <circle fill="#ff995d" cx="18" cy="74" r="6"/>
+    <circle fill="#ff995d" cx="462" cy="8" r="6"/>
+    <circle fill="#ff995d" cx="462" cy="32" r="6"/>
+    <circle fill="#ff995d" cx="462" cy="56" r="6"/>
+    <rect x="179" y="7" width="122" height="36" rx="18" fill="#ff995d"/><text x="240" y="31">Alpha</text>
+    <circle fill="#84dfca" cx="18" cy="104" r="6"/>
+    <circle fill="#84dfca" cx="18" cy="134" r="6"/>
+    <circle fill="#84dfca" cx="462" cy="80" r="6"/>
+    <circle fill="#84dfca" cx="462" cy="104" r="6"/>
+    <rect x="179" y="60" width="122" height="36" rx="18" fill="#84dfca"/><text x="240" y="84">Bravo</text>
+    <circle fill="#ffdf9f" cx="18" cy="164" r="6"/>
+    <circle fill="#ffdf9f" cx="462" cy="128" r="6"/>
+    <circle fill="#ffdf9f" cx="462" cy="152" r="6"/>
+    <circle fill="#ffdf9f" cx="462" cy="176" r="6"/>
+    <rect x="179" y="113" width="122" height="36" rx="18" fill="#ffdf9f"/><text x="240" y="137">Charlie</text>
+    <circle fill="#a2c9f0" cx="18" cy="194" r="6"/>
+    <circle fill="#a2c9f0" cx="462" cy="200" r="6"/>
+    <rect x="179" y="166" width="122" height="36" rx="18" fill="#a2c9f0"/><text x="240" y="190">Delta</text>
+  </g>
+</svg>
