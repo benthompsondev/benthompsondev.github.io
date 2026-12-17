@@ -3,7 +3,7 @@
 The personal site for [Ben Thompson (@benthompsondev)](https://github.com/benthompsondev),
 live at <https://benthompsondev.github.io/>.
 
-The homepage and case study are static HTML and CSS. No build step, no framework, no dependencies. GitHub
+The homepage and case studies are static HTML and CSS. No build step, no framework, no dependencies. GitHub
 Pages serves the repo root as-is, so editing `index.html` and pushing to `main`
 is the whole deploy process.
 
@@ -20,6 +20,8 @@ domain.
 | File | What it does |
 | --- | --- |
 | `index.html` | The front page. Content, CSS, and the ProfilePage/Person structured data |
+| `powershell-user-onboarding/index.html` | Interactive walkthrough of four fictional learners, linked to the PowerShell source and CSV reports |
+| `images/access-flow.svg` and `flow.css` | Source rows, identity plans and responses on the homepage and onboarding page |
 | `shared-mailbox-migration-readiness/index.html` | Case study: checking delegate readiness before migrating a shared mailbox during a phased Exchange hybrid migration. Self-contained like `index.html`, with its own TechArticle structured data pointing back at the Person `@id` |
 | `robots.txt` | Allows crawling and points at the sitemap |
 | `sitemap.xml` | The site root and indexable project pages on the same domain |
@@ -50,6 +52,12 @@ domain.
   links in `sameAs`.
 
 ## Editing notes
+
+- The four learner views are static HTML with native radio controls. If the
+  sample changes, compare each view with the linked input, directory, plan
+  and response files. Check the diagram against the counts for each person.
+- The small mark lives in `images/mark.svg`. Keep the ICO (16, 32 and 48 px)
+  and Apple touch icon (180 px) in sync with it.
 
 - The host-root file with a 32-character hexadecimal name and `.txt` extension
   is the IndexNow ownership file. Its contents must match its filename. Keep

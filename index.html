@@ -31,7 +31,10 @@
 <meta name="twitter:image" content="https://benthompsondev.github.io/images/ben-thompson.png">
 
 <meta name="twitter:image:alt" content="Ben Thompson, local-first apps and automation in Cambridge, Ontario. Sunrise over the Grand River.">
-<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/images/mark.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/flow.css">
 
 <script type="application/ld+json">
 {
@@ -42,7 +45,10 @@
   "name": "Ben Thompson (benthompsondev)",
   "dateModified": "2026-12-17",
   "inLanguage": "en",
-  "hasPart": { "@id": "https://benthompsondev.github.io/shared-mailbox-migration-readiness/#article" },
+  "hasPart": [
+    { "@id": "https://benthompsondev.github.io/powershell-user-onboarding/#article" },
+    { "@id": "https://benthompsondev.github.io/shared-mailbox-migration-readiness/#article" }
+  ],
   "mainEntity": {
     "@type": "Person",
     "@id": "https://benthompsondev.github.io/#person",
@@ -60,6 +66,7 @@
     },
     "knowsAbout": [
       "PowerShell automation",
+      "Active Directory user onboarding",
       "Python automation",
       "Microsoft 365 administration",
       "Active Directory and Entra ID",
@@ -193,13 +200,31 @@ footer { padding-block: 2rem; border: none }
   .intro p { text-wrap: pretty }
   .links { gap: .55rem 1rem }
 }
+#skills { padding-block: clamp(2.5rem, 5vw, 4.75rem); border-bottom: 1px solid var(--line) }
+.system-head h2 a { color: inherit }
+.system-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem }
+.onboarding, .collection { display: grid; gap: 2rem 5%; margin-top: 2rem }
+.onboarding { grid-template-columns: 1fr 1fr; align-items: center }
+.onboarding h3 { max-width: 24ch; text-wrap: balance; font-size: clamp(2rem, 3.1vw, 2.7rem) }
+.onboarding p, .collection p { margin-block: .85rem }
+.collection { grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); padding-top: 2rem; gap: 1.8rem 3% }
+.collection > div { display: flex; flex-direction: column }
+.collection h3 { font-size: clamp(1.5rem, 2vw, 1.85rem); letter-spacing: -.04em }
+.collection .links { margin-top: auto }
+.related { margin-top: 2rem; font-size: 1rem; line-height: 1.9 }
+@media (max-width: 56rem) {
+  .onboarding, .collection { grid-template-columns: 1fr }
+  .onboarding h3 { max-width: none }
+  .flow { width: min(100%, 36rem); justify-self: center }
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
 <header>
   <nav class="wrap" aria-label="Main">
-    <a class="brand" href="#about"><img src="images/mark.svg" width="38" height="38" alt="">benthompsondev</a>
+    <a class="brand" href="#about"><img src="/images/mark.svg?v=2" width="38" height="38" alt="">benthompsondev</a>
     <a href="#projects">Apps</a>
     <a href="#skills">PowerShell</a>
     <a href="https://github.com/benthompsondev">GitHub <span aria-hidden="true">↗</span></a>
@@ -273,19 +298,52 @@ footer { padding-block: 2rem; border: none }
       </article>
     </div>
   </section>
-  <section id="skills" class="story">
-    <h2>Enterprise PowerShell Systems</h2>
-    <div>
-      <h3>Who still needs access to that mailbox?</h3>
-      <p>In a phased Exchange migration, a shared mailbox can look ready to move while the people who use it are still waiting on their own migrations. I wrote a PowerShell check to flag those cases before the move.</p>
-      <a href="/shared-mailbox-migration-readiness/">Read the shared mailbox case study</a>
-      <p>The rest of the collection covers onboarding, identity, endpoint migrations and scripts I reviewed for other teams. The demos run with fake data.</p>
-      <div class="links">
-        <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/docs/script-index.md">Script index</a>
-        <a href="https://github.com/benthompsondev/enterprise-powershell-systems">Source and demo checks</a>
+<section id="skills" aria-labelledby="systems">
+    <div class="system-head">
+      <h2 id="systems"><a href="https://github.com/benthompsondev/enterprise-powershell-systems">Enterprise PowerShell Systems</a></h2>
+      <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/docs/script-index.md">All seven projects</a>
+    </div>
+    <div class="onboarding">
+      <div>
+        <h3>Seven rows. Who needs a new account?</h3>
+        <p>One learner shows up three times. Another needs three kinds of access on a single row. Someone else already has a disabled account.</p>
+        <p>I built a PowerShell workflow to sort that out before anyone touched Active Directory. In this simulation, only two of the four fictional learners need new accounts.</p>
+        <a href="/powershell-user-onboarding/">Follow a learner through the workflow <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="flow">
+        <figcaption><span><b>7</b> CSV rows</span><span><b>4</b> identity plans</span><span><b>9</b> responses</span></figcaption>
+        <img src="/images/access-flow.svg" width="480" height="208" loading="lazy" alt="Alpha has 3 rows and 3 responses, Bravo 2 and 2, Charlie 1 and 3, Delta 1 and 1. Each has one identity plan.">
+      </figure>
+    </div>
+    <div class="collection">
+      <div>
+        <h3>Password remediation</h3>
+        <p>Someone changed their password after the first reminder. The next run checks again before planning another step.</p>
+        <div class="links">
+          <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/password-remediation-workflow/scripts/Invoke-PasswordRemediationDemo.ps1">Cycle logic</a>
+          <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-healthcare-systems/password-remediation-workflow/examples/sample-output/remediation-summary.csv">Sample results</a>
+        </div>
+      </div>
+      <div>
+        <h3>Workforce migration</h3>
+        <p>Route ambiguous matches to review. Plan mailbox and licence work separately so it can happen later.</p>
+        <div class="links">
+          <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-identity-systems/workforce-platform-identity-migration/scripts/Test-WorkforceSourceDataDemo.ps1">Matching rules</a>
+          <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-identity-systems/workforce-platform-identity-migration/scripts/New-MailboxLicenseActionPlanDemo.ps1">Licence plan</a>
+        </div>
+      </div>
+      <div>
+        <h3>Workstation replacements</h3>
+        <p>Capture the old PC’s setup. Separate managed apps from manual installs and flag local group memberships for review.</p>
+        <div class="links">
+          <a href="https://github.com/benthompsondev/enterprise-powershell-systems/tree/main/enterprise-endpoint-systems/workstation-migration-state-toolkit">Migration toolkit</a>
+          <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-endpoint-systems/workstation-migration-state-toolkit/scripts/Restore-NewDeviceStateDemo.ps1">Restore logic</a>
+        </div>
       </div>
     </div>
+    <p class="related">More from the collection &nbsp; <a href="/shared-mailbox-migration-readiness/">Exchange mailbox case study</a> · <a href="https://github.com/benthompsondev/enterprise-powershell-systems/tree/main/enterprise-endpoint-systems/browser-bookmark-migration">Bookmark migration</a> · <a href="https://github.com/benthompsondev/enterprise-powershell-systems/blob/main/enterprise-support-systems/enterprise-support-and-code-review-utilities/docs/sanitized-review-examples.md">Scripts I reviewed for other teams</a></p>
   </section>
+
   <section class="story">
     <h2>Wedding 50/50 Draw</h2>
     <div>
@@ -307,7 +365,7 @@ footer { padding-block: 2rem; border: none }
   </section>
 </main>
 <footer class="wrap">
-  <a class="brand" href="#about"><img src="images/mark.svg" width="38" height="38" alt="">Ben Thompson</a>
+  <a class="brand" href="#about"><img src="/images/mark.svg?v=2" width="38" height="38" alt="">Ben Thompson</a>
   <a href="https://github.com/benthompsondev">GitHub</a>
   <a href="https://www.linkedin.com/in/benjaminthompson1993/">LinkedIn</a>
   <a href="https://x.com/OpenClawTech">X (@OpenClawTech)</a>
