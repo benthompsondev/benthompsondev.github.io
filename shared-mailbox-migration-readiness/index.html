@@ -15,17 +15,18 @@
 <meta property="og:title" content="Checking delegate readiness before migrating a shared mailbox to Exchange Online">
 <meta property="og:description" content="A conservative delegate-readiness check from a phased healthcare Exchange hybrid migration, with the sanitized PowerShell behind it.">
 <meta property="og:url" content="https://benthompsondev.github.io/shared-mailbox-migration-readiness/">
-<meta property="og:image" content="https://avatars.githubusercontent.com/u/69312218?v=4">
-<meta property="og:image:alt" content="Profile photo of Ben Thompson (benthompsondev)">
+<meta property="og:image" content="https://benthompsondev.github.io/images/mailbox.png">
+<meta property="og:image:alt" content="Shared mailbox delegate readiness, an Exchange migration case study by Ben Thompson">
 <meta property="og:locale" content="en_CA">
 <meta property="article:author" content="Ben Thompson">
 
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Checking delegate readiness before migrating a shared mailbox to Exchange Online">
 <meta name="twitter:description" content="A conservative delegate-readiness check from a phased healthcare Exchange hybrid migration, with the sanitized PowerShell behind it.">
-<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/69312218?v=4">
+<meta name="twitter:image:alt" content="Shared mailbox delegate readiness, an Exchange migration case study by Ben Thompson">
+<meta name="twitter:image" content="https://benthompsondev.github.io/images/mailbox.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b7285'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='%23fff' text-anchor='middle'%3EBT%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/images/mark.svg" type="image/svg+xml">
 
 <script type="application/ld+json">
 {
@@ -35,6 +36,7 @@
   "headline": "Checking delegate readiness before migrating a shared mailbox to Exchange Online",
   "description": "In a phased Exchange hybrid migration, shared mailbox delegates need their own readiness check. This is a conservative prerequisite check built during a healthcare migration with hundreds of shared mailboxes.",
   "url": "https://benthompsondev.github.io/shared-mailbox-migration-readiness/",
+  "image": "https://benthompsondev.github.io/images/mailbox.png",
   "datePublished": "2026-09-02",
   "dateModified": "2026-09-02T14:22:55-04:00",
   "inLanguage": "en",
@@ -59,29 +61,30 @@
 
 <style>
   :root {
-    --bg: #ffffff;
-    --surface: #f6f8fa;
+    --bg: #faf4e6;
+    --surface: #fffcf6;
     --border: #d8dee4;
-    --text: #1f2328;
+    --text: #113738;
     --muted: #5a6169;
-    --accent: #0b6e83;
+    --accent: #973c20;
     --warn-bg: #fff8e6;
     --warn-border: #e8d08a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0d1117;
+      --bg: #10292c;
       --surface: #161b22;
       --border: #30363d;
       --text: #e6edf3;
-      --muted: #9198a1;
-      --accent: #58c8dd;
+      --muted: #b9cecb;
+      --accent: #ffac78;
       --warn-bg: #1f1a0d;
       --warn-border: #5c4a1f;
     }
   }
   * { box-sizing: border-box; }
   body {
+    overflow-wrap: anywhere;
     margin: 0;
     background: var(--bg);
     color: var(--text);
@@ -93,7 +96,7 @@
   a:hover { text-decoration-thickness: 2px; }
   .crumb { font-size: .93rem; color: var(--muted); margin: 0 0 1.6rem; }
   header { border-bottom: 1px solid var(--border); padding-bottom: 1.6rem; margin-bottom: 2rem; }
-  h1 { font-size: 1.95rem; line-height: 1.22; margin: 0 0 .6rem; letter-spacing: -0.02em; }
+  h1 { font: 400 clamp(2rem, 5vw, 2.85rem) Georgia, serif; line-height: 1.22; margin: 0 0 .6rem; letter-spacing: -0.02em; }
   .byline { margin: 0; color: var(--muted); font-size: .95rem; }
   .standfirst { margin: 1.3rem 0 0; font-size: 1.1rem; }
   h2 {
@@ -114,6 +117,7 @@
     line-height: 1.55;
   }
   pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .tablewrap { overflow-x: auto; margin: 0 0 1rem; }
   table { border-collapse: collapse; width: 100%; font-size: .9rem; }
   th, td { border: 1px solid var(--border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
@@ -139,7 +143,7 @@
 <body>
 <div class="wrap">
 
-<p class="crumb"><a href="/">Ben Thompson</a> &rsaquo; Shared mailbox delegate readiness</p>
+<nav aria-label="Breadcrumb" class="crumb"><a href="/">Ben Thompson</a> &rsaquo; Shared mailbox delegate readiness</nav>
 
 <header>
   <h1>Checking delegate readiness before migrating a shared mailbox to Exchange Online</h1>
@@ -258,7 +262,7 @@
     interesting part: it is arranged so the reason reported is the most
     fundamental one, not whichever check happened to run first.
   </p>
-<pre><code>$blockReason = if (-not $foundUser) {
+<pre tabindex="0"><code>$blockReason = if (-not $foundUser) {
     "Delegated user not found in migration export"
 }
 elseif ($user.Enabled -ne "True") {
@@ -282,7 +286,7 @@ else {
     migrated does its licensing matter.
   </p>
   <p>The per-mailbox delegate result is then a strict roll-up:</p>
-<pre><code>$blockedRows = @($rows | Where-Object { $_.DelegatePrerequisitesMet -ne $true })
+<pre tabindex="0"><code>$blockedRows = @($rows | Where-Object { $_.DelegatePrerequisitesMet -ne $true })
 $delegateChecksPassed = $blockedRows.Count -eq 0</code></pre>
   <p>
     And the output is two CSVs rather than one. The mailbox-level file gives a
@@ -300,7 +304,7 @@ $delegateChecksPassed = $blockedRows.Count -eq 0</code></pre>
     wave, the business owner, and the next review action; this is four of them,
     abridged to fit:
   </p>
-<pre><code>MailboxName            BlockedDelegates  DelegateReadinessStatus  DelegateBlockReasons
+<pre tabindex="0"><code>MailboxName            BlockedDelegates  DelegateReadinessStatus  DelegateBlockReasons
 cardiology-scheduling  0                 Passed
 clinic-referrals       1                 Blocked                  Delegated user is not migrated to O365 yet
 legacy-records         2                 Blocked                  Delegated user is migrated but licensing
@@ -490,7 +494,7 @@ legacy-records         2                 Blocked                  Delegated user
     <a href="/">benthompsondev.github.io</a>.
   </p>
   <p>
-    <a href="/">Home</a>
+    <a href="/#skills">More PowerShell work</a>
     <a href="https://github.com/benthompsondev">GitHub</a>
     <a href="https://www.linkedin.com/in/benjaminthompson1993/">LinkedIn</a>
   </p>

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://benthompsondev.github.io/</loc>
-    <lastmod>2026-09-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://benthompsondev.github.io/shared-mailbox-migration-readiness/</loc>
@@ -10,15 +10,35 @@
   </url>
   <url>
     <loc>https://benthompsondev.github.io/usageloop/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://benthompsondev.github.io/usageloop/codex-five-hour-window.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://benthompsondev.github.io/usageloop/zh-CN/codex-five-hour-window.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://benthompsondev.github.io/usageloop/chatgpt-codex-shared-usage.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://benthompsondev.github.io/usageloop/zh-CN/chatgpt-codex-shared-usage.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://benthompsondev.github.io/usageloop/check-chatgpt-usage.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://benthompsondev.github.io/usageloop/antigravity-usage.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://benthompsondev.github.io/usageloop/banked-resets.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://benthompsondev.github.io/cloakscan/</loc>

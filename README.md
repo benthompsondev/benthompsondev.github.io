@@ -3,7 +3,7 @@
 The personal site for [Ben Thompson (@benthompsondev)](https://github.com/benthompsondev),
 live at <https://benthompsondev.github.io/>.
 
-It is one static page. No build step, no framework, no dependencies. GitHub
+The homepage and case study are static HTML and CSS. No build step, no framework, no dependencies. GitHub
 Pages serves the repo root as-is, so editing `index.html` and pushing to `main`
 is the whole deploy process.
 
@@ -25,7 +25,7 @@ domain.
 | `sitemap.xml` | The site root and indexable project pages on the same domain |
 | `.nojekyll` | Skips Jekyll processing so Pages just serves the files |
 
-## Open follow-ups
+## Search and sharing
 
 - **Keep the Google Search Console verification file.**
   `google0de73824cd6c6e23.html` sits in the repo root and serves at
@@ -37,14 +37,17 @@ domain.
   the current webmaster reports before submitting anything; a submission
   receipt is not proof of indexing.
   Do not repeatedly submit unchanged sitemaps or URLs.
-- **The other project pages carry no structured data.** `/usageloop/` has
-  `SoftwareApplication` and `Person` JSON-LD; `/cloakscan/` and
-  `/ledger-local-finance/` have none. That is a fix in those repos, not this
-  one, but it is the biggest remaining discovery gap on this origin.
-- **No X/Twitter link in the structured data.** The GitHub profile lists
-  `OpenClawTech`, but X blocks automated checks so it could not be verified as
-  Ben's, and it is a project handle rather than a personal one. Decide whether
-  it belongs in `sameAs`.
+- The homepage introduces me and links to the apps. Setup instructions,
+  download details and usage guides live on each project's own site.
+  Keep the root sitemap in step with the public guides in UsageLoop's
+  sitemap. Leave the closed draw out while its page requests no indexing.
+- The riverfront illustration is in `images/grand-river.svg`. The social
+  previews are separate PNGs. Check the name and article title at small sizes.
+- The UsageLoop dashboard and weekly routine are from the 1.7.1 gallery.
+  Replace them together when the interface changes. The CloakScan example
+  uses synthetic text and the SignalSpace Finance screen is from its demo.
+- Keep social links visible to readers. Only put verified personal identity
+  links in `sameAs`.
 
 ## Editing notes
 
